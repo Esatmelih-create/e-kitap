@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgisayar Donanım Rehberi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="kitap">
+
+    <div class="page kapak" data-density="hard">
+      <h1>Bilgisayar Donanım Rehberi</h1>
+      <p>Esat Melih</p>
+    </div>
+
+    <div class="page">
+      <h2>Önsöz</h2>
+      <p>Bu e-kitapta bir bilgisayarı oluşturan ana parçaları tanıyacaksın. Her sayfada bir parça var.</p>
+    </div>
+
+    <div class="page">
+      <h2>İşlemci (CPU)</h2>
+      <p>Bilgisayarın beynidir. Tüm hesaplamaları yapar. Intel Core i5 ve AMD Ryzen 5 en bilinen örneklerdir.</p>
+    </div>
+
+    <div class="page">
+      <h2>Ekran Kartı (GPU)</h2>
+      <p>Görüntüyü üretir. Oyunlarda ve video düzenlemede çok önemlidir.</p>
+    </div>
+
+    <div class="page">
+      <h2>RAM</h2>
+      <p>Bilgisayarın kısa süreli hafızasıdır. Açık programlar burada durur. Kapanınca içindekiler silinir.</p>
+    </div>
+
+    <div class="page">
+      <h2>Depolama</h2>
+      <p>Dosyaların kalıcı saklandığı yerdir. SSD hızlıdır, HDD ucuzdur.</p>
+    </div>
+
+    <div class="page">
+      <h2>Anakart</h2>
+      <p>Tüm parçaların takıldığı ana kart. Parçalar birbiriyle onun üzerinden konuşur.</p>
+    </div>
+
+    <div class="page">
+      <h2>Güç Kaynağı</h2>
+      <p>Prize takılan kutudur. Elektriği bütün parçalara dağıtır.</p>
+    </div>
+
+    <div class="page">
+      <h2>QR Kod</h2>
+      <p>Telefonunla okut:</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://tr.wikipedia.org/wiki/Bilgisayar" alt="QR kod">
+    </div>
+
+    <div class="page kapak" data-density="hard">
+      <h2>Son</h2>
+      <p>Okuduğun için teşekkürler.</p>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+  <script>
+    const kitap = new St.PageFlip(document.getElementById('kitap'), {
+      width: 400,
+      height: 550,
+      size: 'stretch',
+      minWidth: 315,
+      maxWidth: 1000,
+      minHeight: 420,
+      maxHeight: 1350,
+      showCover: true,
+      flippingTime: 1200,
+      maxShadowOpacity: 0.6,
+      drawShadow: true
+    });
+    kitap.loadFromHTML(document.querySelectorAll('.page'));
+    const ses = new Audio('sayfa.mp3');
+kitap.on('flip', () => { ses.currentTime = 0; ses.play(); });
+  </script>
+</body>
+</html>

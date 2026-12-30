@@ -3,61 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bilgisayar Donanım Rehberi</title>
+  <title>Kültür Belleği - İç Anadolu Bölgesi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="kitap">
 
-    <div class="page kapak" data-density="hard">
-      <h1>Bilgisayar Donanım Rehberi</h1>
-      <p>Esat Melih</p>
+    <!-- ÖN KAPAK -->
+    <div class="page" data-density="hard" style="padding:0">
+      <img src="kapak.jpg" alt="Ön kapak" style="width:100%; height:100%; margin:0">
     </div>
 
+    <!-- İÇ SAYFALAR (yeni sayfaları buraya, ikişer ikişer ekle) -->
     <div class="page">
-      <h2>Önsöz</h2>
-      <p>Bu e-kitapta bir bilgisayarı oluşturan ana parçaları tanıyacaksın. Her sayfada bir parça var.</p>
+      <h2>Sayfa 1</h2>
+      <p>Buraya bilgi gelecek.</p>
     </div>
-
     <div class="page">
-      <h2>İşlemci (CPU)</h2>
-      <p>Bilgisayarın beynidir. Tüm hesaplamaları yapar. Intel Core i5 ve AMD Ryzen 5 en bilinen örneklerdir.</p>
+      <h2>Sayfa 2</h2>
+      <p>Buraya bilgi gelecek.</p>
     </div>
 
-    <div class="page">
-      <h2>Ekran Kartı (GPU)</h2>
-      <p>Görüntüyü üretir. Oyunlarda ve video düzenlemede çok önemlidir.</p>
-    </div>
-
-    <div class="page">
-      <h2>RAM</h2>
-      <p>Bilgisayarın kısa süreli hafızasıdır. Açık programlar burada durur. Kapanınca içindekiler silinir.</p>
-    </div>
-
-    <div class="page">
-      <h2>Depolama</h2>
-      <p>Dosyaların kalıcı saklandığı yerdir. SSD hızlıdır, HDD ucuzdur.</p>
-    </div>
-
-    <div class="page">
-      <h2>Anakart</h2>
-      <p>Tüm parçaların takıldığı ana kart. Parçalar birbiriyle onun üzerinden konuşur.</p>
-    </div>
-
-    <div class="page">
-      <h2>Güç Kaynağı</h2>
-      <p>Prize takılan kutudur. Elektriği bütün parçalara dağıtır.</p>
-    </div>
-
-    <div class="page">
-      <h2>QR Kod</h2>
-      <p>Telefonunla okut:</p>
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://tr.wikipedia.org/wiki/Bilgisayar" alt="QR kod">
-    </div>
-
-    <div class="page kapak" data-density="hard">
-      <h2>Son</h2>
-      <p>Okuduğun için teşekkürler.</p>
+    <!-- ARKA KAPAK -->
+    <div class="page" data-density="hard" style="padding:0">
+      <img src="arka.jpg" alt="Arka kapak" style="width:100%; height:100%; margin:0">
     </div>
 
   </div>
@@ -66,20 +35,21 @@
   <script>
     const kitap = new St.PageFlip(document.getElementById('kitap'), {
       width: 400,
-      height: 550,
+      height: 566,
       size: 'stretch',
       minWidth: 315,
-      maxWidth: 1000,
-      minHeight: 420,
-      maxHeight: 1350,
+      maxWidth: 500,
+      minHeight: 446,
+      maxHeight: 707,
       showCover: true,
       flippingTime: 1200,
       maxShadowOpacity: 0.6,
       drawShadow: true
     });
     kitap.loadFromHTML(document.querySelectorAll('.page'));
+
     const ses = new Audio('sayfa.mp3');
-kitap.on('flip', () => { ses.currentTime = 0; ses.play(); });
+    kitap.on('flip', () => { ses.currentTime = 0; ses.play(); });
   </script>
 </body>
 </html>
